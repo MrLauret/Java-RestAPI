@@ -1,10 +1,11 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.UserRequest;
-import com.example.demo.dto.UserResponse;
+import com.example.demo.dto.*;
 import com.example.demo.model.User;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.config.SecurityConfig;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
@@ -12,15 +13,17 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private SecurityConfig securityConfig;
 
     // Constructor Injection: Spring automatically passes UserRepository here
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, SecurityConfig securityConfig) {
         this.userRepository = userRepository;
+        this.securityConfig = securityConfig;
     }
 
-    public UserResponse createUser(UserRequest request) {
+    public UserResponse createUser(CreateUserRequest request) {
         // 1. Convert DTO -> Model
-        User user = new User(request.username());
+        User user = new User(request.username(), request.);
 
         // 2. Save to PostgreSQL
         User savedUser = userRepository.save(user);
@@ -34,5 +37,9 @@ public class UserService {
                 .stream()
                 .map(u -> new UserResponse(u.getId(), u.getUsername()))
                 .toList();
+    }
+
+    public UserResponse get_by_id(IdRequest request) {
+        userRepository.findAll().
     }
 }
