@@ -6,4 +6,6 @@ import jakarta.validation.constraints.Size;
 public record CreateUserRequest(
     @NotBlank @Size(max = 30, message = "Username lenght can't be more than 30 characters") String username,
     @NotBlank @Size(min = 8, message = "Password must be at least 8 characters") String password)
-{}
+{
+
+}

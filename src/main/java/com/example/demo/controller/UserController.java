@@ -11,10 +11,9 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
-    private
 
-    public UserController(UserService userService) {
-        this.userService = userService;
+    public UserController(UserService user_service) {
+        this.userService = user_service;
     }
 
     @PostMapping
@@ -28,6 +27,6 @@ public class UserController {
     }
 
     public UserResponse get(IdRequest request) {
-        return userService.
+        return userService.getById(request);
     }
 }

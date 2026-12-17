@@ -18,7 +18,7 @@ public class User {
     @Column(name = "salt", nullable = false)
     private String salt;
 
-    public User(String username) {
+    public User(String username, String password) {
         this.username = username;
     }
 
